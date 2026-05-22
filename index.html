@@ -411,7 +411,7 @@
           {
             type: "text",
             title: "설계 기법 구분",
-            prompt: "다음 4개에 가장 적절한 설계 기법을 순서대로 쓰시오.\n\n1. 가능한 배치를 만들되, 충돌이 생기면 더 내려가지 않는다.\n2. 부분 문제의 해를 저장해 다시 계산하지 않는다.\n3. 현재 가장 좋아 보이는 선택을 바로 확정한다.\n4. 현재 노드 아래의 최선 가능성을 계산해 가지를 자른다.",
+            prompt: "다음 4가지 설명에 가장 적합한 알고리즘 설계 기법을 순서대로 쓰시오.\n\n1. 해를 구성해 나가다가 조건에 어긋나면 이전 단계로 되돌아간다.\n2. 이미 계산한 부분 문제의 해를 저장해 두고, 같은 문제를 다시 계산하지 않는다.\n3. 매 단계에서 현재 가장 좋아 보이는 선택을 바로 확정한다.\n4. 현재 노드 아래에서 얻을 수 있는 최선의 가능성을 계산하고, 가망이 없으면 해당 가지를 잘라낸다.",
             answer: "Backtracking / Dynamic Programming / Greedy / Branch and Bound",
             keywords: [["backtracking", "백트래킹"], ["dynamic", "dp", "동적"], ["greedy", "탐욕"], ["branch", "bound", "분기", "한정"]],
             explanation: "순서대로 백트래킹, 동적계획법, 탐욕법, 분기한정법이다. 핵심 단어는 상태공간트리, 저장, 현재 최선 선택, bound다."
@@ -432,7 +432,7 @@
           {
             type: "text",
             title: "0-1 Knapsack DP 상태",
-            prompt: "`P[i][w]`의 의미를 쓰시오.",
+            prompt: "0-1 Knapsack DP에서 `P[i][w]`가 무엇을 의미하는지 쓰시오.",
             answer: "앞의 i개 물건만 고려하고 용량이 w일 때 얻을 수 있는 최대 profit",
             keywords: [["i", "앞"], ["w", "용량"], ["최대", "max"], ["profit", "가치", "이익"]],
             explanation: "`P[i][w]`는 앞의 i개 물건과 용량 w라는 두 조건에서 만들 수 있는 최대 이익이다."
@@ -448,7 +448,7 @@
           {
             type: "text",
             title: "n-Queens 배열",
-            prompt: "4-Queens에서 `col[i]`의 의미를 쓰시오.",
+            prompt: "4-Queens 문제에서 배열 `col[i]`가 무엇을 의미하는지 쓰시오.",
             answer: "i번째 행의 queen이 놓인 열 번호",
             keywords: [["i", "행"], ["열", "column"]],
             explanation: "행은 배열 인덱스 i로 표현하고, 값 col[i]는 그 행에서 queen이 놓인 열이다."
@@ -456,7 +456,7 @@
           {
             type: "text",
             title: "n-Queens 대각선",
-            prompt: "4-Queens에서 대각선 충돌 조건식을 쓰시오.",
+            prompt: "4-Queens 문제에서 두 queen이 대각선으로 충돌하는지 판별하는 조건식을 쓰시오.",
             answer: "abs(col[i] - col[k]) == abs(i - k)",
             keywords: [["abs"], ["col[i]", "col[k]"], ["i", "k"]],
             explanation: "대각선은 행 차이와 열 차이가 같을 때다."
@@ -464,7 +464,7 @@
           {
             type: "text",
             title: "Sum-of-Subsets 가지치기",
-            prompt: "`weight`, `total`, `W`를 사용할 때 nonpromising 조건 두 가지를 쓰시오.",
+            prompt: "Sum-of-Subsets 백트래킹에서 `weight`(현재까지의 합), `total`(남은 원소들의 합), `W`(목표 합)를 사용할 때, nonpromising 조건 두 가지를 쓰시오.",
             answer: "weight > W, weight + total < W",
             keywords: [["weight>W", "weight > W", "초과"], ["weight+total<W", "weight + total < W", "부족"]],
             explanation: "현재 합이 목표를 넘거나, 남은 것을 다 더해도 목표에 못 가면 더 볼 필요가 없다."
@@ -472,7 +472,7 @@
           {
             type: "text",
             title: "Graph Coloring 배열",
-            prompt: "그래프 색칠 문제에서 `vcolor[i]`의 의미를 쓰시오.",
+            prompt: "Graph Coloring 문제에서 배열 `vcolor[i]`가 무엇을 의미하는지 쓰시오.",
             answer: "i번째 정점에 배정된 색",
             keywords: [["i", "정점"], ["색", "color"]],
             explanation: "`vcolor[i]`는 i번 정점에 어떤 색을 칠했는지 저장한다."
@@ -488,7 +488,7 @@
           {
             type: "text",
             title: "Branch and Bound",
-            prompt: "0-1 Knapsack Branch-and-Bound에서 `bound`가 의미하는 것을 쓰시오.",
+            prompt: "0-1 Knapsack의 Branch-and-Bound에서 각 노드의 `bound` 값이 무엇을 의미하는지 쓰시오.",
             answer: "현재 노드 아래로 확장했을 때 얻을 수 있는 최대 가능 profit",
             keywords: [["최대", "upper", "가능"], ["profit", "이익"], ["노드", "확장"]],
             explanation: "bound는 실제 정답이 아니라, 이 노드 아래에서 기대할 수 있는 낙관적인 최대 이익이다."
@@ -496,7 +496,7 @@
           {
             type: "text",
             title: "TSP DP 상태",
-            prompt: "TSP DP에서 `D[i][A]`의 의미를 쓰시오.",
+            prompt: "TSP를 DP로 풀 때 `D[i][A]`가 무엇을 의미하는지 쓰시오.",
             answer: "vi에서 출발해 집합 A의 정점을 모두 방문한 뒤 v1으로 돌아가는 최소 비용",
             keywords: [["vi", "i"], ["A", "집합"], ["v1", "돌아"], ["최소", "비용"]],
             explanation: "`A`는 아직 방문해야 할 정점 집합으로 보면 된다. D[i][A]는 i에서 A를 거쳐 시작점으로 돌아가는 최소 비용이다."
@@ -504,7 +504,7 @@
           {
             type: "text",
             title: "TSP DP 기저조건",
-            prompt: "TSP DP의 기저조건을 쓰시오.",
+            prompt: "TSP DP에서 기저조건(base case)을 식으로 쓰시오.",
             answer: "D[i][empty] = W[i][1]",
             keywords: [["D[i][empty]", "D[i][∅]", "empty"], ["W[i][1]", "w[i][1]"]],
             explanation: "더 방문할 정점이 없으면 현재 정점 i에서 시작점 1로 바로 돌아가면 된다."
@@ -517,7 +517,7 @@
           {
             type: "choice",
             title: "Scheduling with Deadlines",
-            prompt: "작업 J1(2,30), J2(1,35), J3(2,25), J4(1,40)에 profit 내림차순 greedy를 적용한다. 최종 schedule과 profit은?",
+            prompt: "작업이 J1(deadline=2, profit=30), J2(deadline=1, profit=35), J3(deadline=2, profit=25), J4(deadline=1, profit=40)일 때, profit 내림차순으로 greedy를 적용하면 최종 schedule과 총 profit은?",
             options: ["[J4, J1], 70", "[J2, J1], 65", "[J4, J3], 65", "[J1, J3], 55"],
             answer: 0,
             explanation: "profit 순서는 J4, J2, J1, J3이다. J4를 먼저 넣고, J2는 deadline 1에서 충돌하므로 제외, J1을 추가해 [J4, J1], profit 70."
@@ -525,7 +525,7 @@
           {
             type: "text",
             title: "Huffman Merge",
-            prompt: "빈도 `5, 9, 12, 13, 16, 45`일 때 Huffman algorithm의 첫 세 번 merge를 쓰시오.",
+            prompt: "문자 빈도가 `5, 9, 12, 13, 16, 45`일 때, Huffman 알고리즘에서 처음 세 번의 merge 과정을 쓰시오.",
             answer: "(5,9)->14, (12,13)->25, (14,16)->30",
             keywords: [["5", "9", "14"], ["12", "13", "25"], ["14", "16", "30"]],
             explanation: "항상 가장 작은 두 값을 합친다. 5+9=14, 12+13=25, 14+16=30 순서다."
@@ -533,7 +533,7 @@
           {
             type: "choice",
             title: "4-Queens 판단",
-            prompt: "col[1]=2, col[2]=4, col[3]=1일 때 col[4]=3은?",
+            prompt: "4-Queens에서 col[1]=2, col[2]=4, col[3]=1인 상태에서 col[4]=3으로 놓으면 어떤 상태인가?",
             options: ["같은 열 충돌", "대각선 충돌", "promising", "행 충돌"],
             answer: 2,
             explanation: "[2,4,1,3]은 4-Queens의 해 중 하나다. 같은 열과 대각선 충돌이 없다."
@@ -541,7 +541,7 @@
           {
             type: "text",
             title: "Sum-of-Subsets 해",
-            prompt: "`w = [1, 4, 6, 8]`, `W = 10`일 때 해를 하나 쓰시오.",
+            prompt: "Sum-of-Subsets 문제에서 원소가 `w = [1, 4, 6, 8]`이고 목표 합이 `W = 10`일 때, 해가 되는 부분집합을 하나 쓰시오.",
             answer: "{4, 6}",
             keywords: [["4"], ["6"]],
             explanation: "4 + 6 = 10이므로 {4,6}이 가능한 부분집합이다."
@@ -549,7 +549,7 @@
           {
             type: "text",
             title: "Graph Coloring 가능 색",
-            prompt: "간선 `(1,2), (1,3), (2,3), (3,4)`, 현재 `vcolor[1]=1`, `vcolor[2]=2`이다. 색은 1,2,3만 사용한다. `vcolor[3]`에 가능한 색을 모두 쓰시오.",
+            prompt: "Graph Coloring에서 간선이 `(1,2), (1,3), (2,3), (3,4)`이고, 현재 `vcolor[1]=1`, `vcolor[2]=2`이다. 사용 가능한 색이 1, 2, 3일 때, `vcolor[3]`에 배정할 수 있는 색을 모두 쓰시오.",
             answer: "3",
             keywords: [["3"]],
             explanation: "정점 3은 1, 2와 모두 인접한다. 따라서 색 1과 2는 불가능하고 색 3만 가능하다."
@@ -565,7 +565,7 @@
           {
             type: "text",
             title: "0-1 Knapsack 최적값",
-            prompt: "물건 `(2,3)`, `(3,4)`, `(4,5)`, 배낭 용량 `W=5`일 때 0-1 knapsack 최적 profit을 쓰시오.",
+            prompt: "물건이 (무게, 이익) 기준으로 `(2,3)`, `(3,4)`, `(4,5)`이고 배낭 용량이 `W=5`일 때, 0-1 Knapsack의 최적 profit을 구하시오.",
             answer: "7",
             keywords: [["7"]],
             explanation: "물건 1과 2를 고르면 무게 5, profit 7이다."
@@ -573,7 +573,7 @@
           {
             type: "text",
             title: "B&B Bound 계산",
-            prompt: "물건 `(2,40)`, `(5,30)`, `(10,50)`, `(5,10)`, 용량 16. 현재 item 1 포함 상태의 `profit`, `weight`, `bound`를 쓰시오.",
+            prompt: "물건이 (무게, 이익) 기준으로 `(2,40)`, `(5,30)`, `(10,50)`, `(5,10)`이고, 배낭 용량이 16이다. item 1을 포함한 노드에서의 `profit`, `weight`, `bound`를 각각 구하시오.",
             answer: "profit=40, weight=2, bound=115",
             keywords: [["40"], ["2"], ["115"]],
             explanation: "현재 item1로 profit 40, weight 2다. item2를 통째로 넣으면 profit 70, weight 7이고, 남은 용량 9만큼 item3의 일부를 넣는다고 가정하면 45가 더해져 bound는 115다."
@@ -618,7 +618,7 @@
           {
             type: "text",
             title: "문제별 방법",
-            prompt: "다음 문제에 맞는 방법을 순서대로 쓰시오.\n\n1. n-Queens\n2. Huffman Code\n3. 0-1 Knapsack을 작은 용량에 대해 표로 정확히 풂\n4. 0-1 Knapsack에서 bound로 가지치기",
+            prompt: "다음 각 문제를 풀 때 가장 적합한 알고리즘 설계 기법을 순서대로 쓰시오.\n\n1. n-Queens\n2. Huffman Code\n3. 0-1 Knapsack을 용량별로 표를 채워 정확하게 푸는 경우\n4. 0-1 Knapsack에서 bound를 이용해 가지치기하는 경우",
             answer: "Backtracking / Greedy / Dynamic Programming / Branch and Bound",
             keywords: [["backtracking", "백트래킹"], ["greedy", "탐욕"], ["dynamic", "dp", "동적"], ["branch", "bound", "분기", "한정"]],
             explanation: "n-Queens는 백트래킹, Huffman은 탐욕법, 0-1 Knapsack 표 풀이는 DP, bound pruning은 Branch and Bound다."
@@ -674,7 +674,7 @@
           {
             type: "choice",
             title: "B&B Promising",
-            prompt: "최대화 문제에서 현재 `maxprofit=80`, 어떤 노드의 `bound=75`이다. 이 노드는?",
+            prompt: "Branch-and-Bound 최대화 문제에서 현재 `maxprofit=80`이고, 어떤 노드의 `bound=75`이다. 이 노드의 상태는?",
             options: ["promising", "nonpromising", "최적해", "항상 확장해야 함"],
             answer: 1,
             explanation: "최대로 잘해도 75라면 현재 최고값 80을 넘을 수 없다."
